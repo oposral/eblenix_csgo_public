@@ -7,8 +7,8 @@
 #endif
 
 #include "fonts.hpp"
-static DWORD  g_numFonts;
-static HANDLE g_fonts[1];
+static DWORD  g_num_fonts;
+static HANDLE g_fonts[2];
 
 static void __stdcall init(HMODULE I)
 {
@@ -19,8 +19,8 @@ static void __stdcall init(HMODULE I)
 
 	if (GLOBAL(state) == S_INIT_BASE)
 	{
-		g_fonts[0] = AddFontMemResourceEx(astriumwep_ttf, ASTRIUMWEP_TTF_SZ, NULL, &g_numFonts);
-		g_fonts[1] = AddFontMemResourceEx(smallestpixel7_ttf, SMALLESTPIXEL7_TTF_SZ, NULL, &g_numFonts);
+		g_fonts[0] = AddFontMemResourceEx(astriumwep_ttf, ASTRIUMWEP_TTF_SZ, NULL, &g_num_fonts);
+		g_fonts[1] = AddFontMemResourceEx(smallestpixel7_ttf, SMALLESTPIXEL7_TTF_SZ, NULL, &g_num_fonts);
 
 		g_var.init();
 		g_sig.init();
@@ -148,14 +148,14 @@ static void __stdcall init(HMODULE I)
 #endif
 		g_var.undo();
 
-		for (int i = 0; i <= 1; i++) {
+		for (int i = 0; i < 2; i++) {
 			if (g_fonts[i]) {
 				RemoveFontMemResourceEx(g_fonts[i]);
 				g_fonts[i] = nullptr;
 			}
 		}
 
-		g_numFonts = 0;
+		g_num_fonts = 0;
 
 		FreeLibraryAndExitThread(I, EXIT_SUCCESS);
 	}
